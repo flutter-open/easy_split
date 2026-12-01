@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 ### Added
 
@@ -18,6 +18,14 @@
   `extra`, pane-constrained overlays and the audit observer.
 - `doc/split-screen-migration.md`: a per-entry migration checklist for apps that mix go_router with
   raw `Navigator` pushes and overlays.
+- Exposed the pane route building blocks as public widgets so router adapters can reuse them:
+  `EasySplitPaneHitTest` (left-pane click-through), `EasySplitPaneFrame` (pane positioning /
+  transitions) and `EasySplitPaneTeleport` (pane decoration, insets and pane-scoped `MediaQuery`).
+  `EasySplitRoute` and `EasySplitPage` behaviour is unchanged; the widgets were previously private
+  (`_PaneHitTestScope`, `_PaneFrame`, `_PaneTeleport`).
+- `EasySplitPage` and `EasySplitRoute` accept `key`, `transitionsBuilder`, `transitionDuration` and
+  `reverseTransitionDuration`, so router adapters (such as `easy_split_go_router`'s `pageBuilder`
+  support) can carry over custom page transitions into the pane.
 
 ### Fixed
 
@@ -29,19 +37,6 @@
   self-referencing arguments, so it can neither mis-dedupe nor overflow the stack. The same default
   is used by `EasySplit.dedupeObserver`, `EasySplitRouterDelegate` and `easy_split_go_router`, and is
   exposed as `easySplitSameRoute` / `easySplitArgumentsEqual`.
-
-## 0.2.1
-
-### Added
-
-- Exposed the pane route building blocks as public widgets so router adapters can reuse them:
-  `EasySplitPaneHitTest` (left-pane click-through), `EasySplitPaneFrame` (pane positioning /
-  transitions) and `EasySplitPaneTeleport` (pane decoration, insets and pane-scoped `MediaQuery`).
-  `EasySplitRoute` and `EasySplitPage` behaviour is unchanged; the widgets were previously private
-  (`_PaneHitTestScope`, `_PaneFrame`, `_PaneTeleport`).
-- `EasySplitPage` and `EasySplitRoute` accept `key`, `transitionsBuilder`, `transitionDuration` and
-  `reverseTransitionDuration`, so router adapters (such as `easy_split_go_router`'s `pageBuilder`
-  support) can carry over custom page transitions into the pane.
 
 ## 0.2.0
 
