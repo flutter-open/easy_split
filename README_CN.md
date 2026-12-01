@@ -21,7 +21,7 @@
 
 ```yaml
 dependencies:
-  easy_split: ^0.2.0
+  easy_split: ^0.2.1
 ```
 
 ## 接入步骤
